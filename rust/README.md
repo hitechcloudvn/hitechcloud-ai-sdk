@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud AI Hub — AI Gateway. Async (Tokio + reqwest 
 
 ```toml
 [dependencies]
-hitechcloud-ai = { git = "https://github.com/hitechcloudvn/hitechcloud-ai-sdk" }
+hitechcloud-ai = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
