@@ -26,7 +26,7 @@ class ModelsResource {
   ///
   /// `GET /models`
   Future<dynamic> listModels({Map<String, Object?> params = const {}, CallOptions options = const CallOptions()}) {
-    final (query, json) = splitParams(params, const <String>{}, true);
+    final (query, json) = splitParams(params, const <String>{}, false);
     final request = RequestOptions(query: query, json: json, headers: _callHeaders(options, false), idempotent: true, auth: true);
     return _t.request('GET', '/models', request);
   }
@@ -35,7 +35,7 @@ class ModelsResource {
   ///
   /// `GET /models/{model}`
   Future<dynamic> retrieveModel(Object model, {Map<String, Object?> params = const {}, CallOptions options = const CallOptions()}) {
-    final (query, json) = splitParams(params, const <String>{}, true);
+    final (query, json) = splitParams(params, const <String>{}, false);
     final request = RequestOptions(query: query, json: json, headers: _callHeaders(options, false), idempotent: true, auth: true);
     return _t.request('GET', '/models/${seg(model)}', request);
   }
@@ -121,7 +121,7 @@ class ResponsesResource {
   ///
   /// `GET /responses/{response_id}`
   Future<dynamic> retrieveResponse(Object responseId, {Map<String, Object?> params = const {}, CallOptions options = const CallOptions()}) {
-    final (query, json) = splitParams(params, const <String>{}, true);
+    final (query, json) = splitParams(params, const <String>{}, false);
     final request = RequestOptions(query: query, json: json, headers: _callHeaders(options, false), idempotent: true, auth: true);
     return _t.request('GET', '/responses/${seg(responseId)}', request);
   }
@@ -271,7 +271,7 @@ class VideosResource {
   ///
   /// `GET /videos/{task_id}`
   Future<dynamic> retrieveVideo(Object taskId, {Map<String, Object?> params = const {}, CallOptions options = const CallOptions()}) {
-    final (query, json) = splitParams(params, const <String>{}, true);
+    final (query, json) = splitParams(params, const <String>{}, false);
     final request = RequestOptions(query: query, json: json, headers: _callHeaders(options, false), idempotent: true, auth: true);
     return _t.request('GET', '/videos/${seg(taskId)}', request);
   }
@@ -280,7 +280,7 @@ class VideosResource {
   ///
   /// `GET /videos/{task_id}/content`
   Future<Uint8List> downloadVideoContent(Object taskId, {Map<String, Object?> params = const {}, CallOptions options = const CallOptions()}) {
-    final (query, json) = splitParams(params, const <String>{}, true);
+    final (query, json) = splitParams(params, const <String>{}, false);
     final request = RequestOptions(query: query, json: json, headers: _callHeaders(options, false), idempotent: true, auth: true);
     return _t.requestBytes('GET', '/videos/${seg(taskId)}/content', request);
   }
@@ -307,7 +307,7 @@ class VideosResource {
   ///
   /// `GET /video/generations/{task_id}`
   Future<dynamic> getVideoGeneration(Object taskId, {Map<String, Object?> params = const {}, CallOptions options = const CallOptions()}) {
-    final (query, json) = splitParams(params, const <String>{}, true);
+    final (query, json) = splitParams(params, const <String>{}, false);
     final request = RequestOptions(query: query, json: json, headers: _callHeaders(options, false), idempotent: true, auth: true);
     return _t.request('GET', '/video/generations/${seg(taskId)}', request);
   }
@@ -332,7 +332,7 @@ class TasksResource {
   ///
   /// `GET /tasks/{key}`
   Future<dynamic> getTask(Object key, {Map<String, Object?> params = const {}, CallOptions options = const CallOptions()}) {
-    final (query, json) = splitParams(params, const <String>{}, true);
+    final (query, json) = splitParams(params, const <String>{}, false);
     final request = RequestOptions(query: query, json: json, headers: _callHeaders(options, false), idempotent: true, auth: true);
     return _t.request('GET', '/tasks/${seg(key)}', request);
   }
@@ -341,7 +341,7 @@ class TasksResource {
   ///
   /// `GET /tasks/{key}/artifacts`
   Future<dynamic> listTaskArtifacts(Object key, {Map<String, Object?> params = const {}, CallOptions options = const CallOptions()}) {
-    final (query, json) = splitParams(params, const <String>{}, true);
+    final (query, json) = splitParams(params, const <String>{}, false);
     final request = RequestOptions(query: query, json: json, headers: _callHeaders(options, false), idempotent: true, auth: true);
     return _t.request('GET', '/tasks/${seg(key)}/artifacts', request);
   }
@@ -350,7 +350,7 @@ class TasksResource {
   ///
   /// `GET /tasks/{key}/artifacts/{artifact_key}/content`
   Future<Uint8List> getTaskArtifactContent(Object key, Object artifactKey, {Map<String, Object?> params = const {}, CallOptions options = const CallOptions()}) {
-    final (query, json) = splitParams(params, const <String>{}, true);
+    final (query, json) = splitParams(params, const <String>{}, false);
     final request = RequestOptions(query: query, json: json, headers: _callHeaders(options, false), idempotent: true, auth: true);
     return _t.requestBytes('GET', '/tasks/${seg(key)}/artifacts/${seg(artifactKey)}/content', request);
   }

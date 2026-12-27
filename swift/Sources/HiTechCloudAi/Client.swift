@@ -24,7 +24,7 @@ public struct ModelsResource: Sendable {
     ///
     /// `GET /models`
     public func listModels(params: [String: JSONValue] = [:], options: CallOptions = CallOptions()) async throws -> JSONValue {
-        let (query, json) = splitParams(params, queryNames: [], jsonBody: true)
+        let (query, json) = splitParams(params, queryNames: [], jsonBody: false)
         let request = RequestOptions(query: query, json: json, headers: callHeaders(options, requireKey: false), idempotent: true, auth: true)
         return try await t.request("GET", "/models", request)
     }
@@ -33,7 +33,7 @@ public struct ModelsResource: Sendable {
     ///
     /// `GET /models/{model}`
     public func retrieveModel(model: String, params: [String: JSONValue] = [:], options: CallOptions = CallOptions()) async throws -> JSONValue {
-        let (query, json) = splitParams(params, queryNames: [], jsonBody: true)
+        let (query, json) = splitParams(params, queryNames: [], jsonBody: false)
         let request = RequestOptions(query: query, json: json, headers: callHeaders(options, requireKey: false), idempotent: true, auth: true)
         return try await t.request("GET", "/models/\(seg(model))", request)
     }
@@ -115,7 +115,7 @@ public struct ResponsesResource: Sendable {
     ///
     /// `GET /responses/{response_id}`
     public func retrieveResponse(responseId: String, params: [String: JSONValue] = [:], options: CallOptions = CallOptions()) async throws -> JSONValue {
-        let (query, json) = splitParams(params, queryNames: [], jsonBody: true)
+        let (query, json) = splitParams(params, queryNames: [], jsonBody: false)
         let request = RequestOptions(query: query, json: json, headers: callHeaders(options, requireKey: false), idempotent: true, auth: true)
         return try await t.request("GET", "/responses/\(seg(responseId))", request)
     }
@@ -253,7 +253,7 @@ public struct VideosResource: Sendable {
     ///
     /// `GET /videos/{task_id}`
     public func retrieveVideo(taskId: String, params: [String: JSONValue] = [:], options: CallOptions = CallOptions()) async throws -> JSONValue {
-        let (query, json) = splitParams(params, queryNames: [], jsonBody: true)
+        let (query, json) = splitParams(params, queryNames: [], jsonBody: false)
         let request = RequestOptions(query: query, json: json, headers: callHeaders(options, requireKey: false), idempotent: true, auth: true)
         return try await t.request("GET", "/videos/\(seg(taskId))", request)
     }
@@ -262,7 +262,7 @@ public struct VideosResource: Sendable {
     ///
     /// `GET /videos/{task_id}/content`
     public func downloadVideoContent(taskId: String, params: [String: JSONValue] = [:], options: CallOptions = CallOptions()) async throws -> Data {
-        let (query, json) = splitParams(params, queryNames: [], jsonBody: true)
+        let (query, json) = splitParams(params, queryNames: [], jsonBody: false)
         let request = RequestOptions(query: query, json: json, headers: callHeaders(options, requireKey: false), idempotent: true, auth: true)
         return try await t.requestBytes("GET", "/videos/\(seg(taskId))/content", request)
     }
@@ -289,7 +289,7 @@ public struct VideosResource: Sendable {
     ///
     /// `GET /video/generations/{task_id}`
     public func getVideoGeneration(taskId: String, params: [String: JSONValue] = [:], options: CallOptions = CallOptions()) async throws -> JSONValue {
-        let (query, json) = splitParams(params, queryNames: [], jsonBody: true)
+        let (query, json) = splitParams(params, queryNames: [], jsonBody: false)
         let request = RequestOptions(query: query, json: json, headers: callHeaders(options, requireKey: false), idempotent: true, auth: true)
         return try await t.request("GET", "/video/generations/\(seg(taskId))", request)
     }
@@ -312,7 +312,7 @@ public struct TasksResource: Sendable {
     ///
     /// `GET /tasks/{key}`
     public func getTask(key: String, params: [String: JSONValue] = [:], options: CallOptions = CallOptions()) async throws -> JSONValue {
-        let (query, json) = splitParams(params, queryNames: [], jsonBody: true)
+        let (query, json) = splitParams(params, queryNames: [], jsonBody: false)
         let request = RequestOptions(query: query, json: json, headers: callHeaders(options, requireKey: false), idempotent: true, auth: true)
         return try await t.request("GET", "/tasks/\(seg(key))", request)
     }
@@ -321,7 +321,7 @@ public struct TasksResource: Sendable {
     ///
     /// `GET /tasks/{key}/artifacts`
     public func listTaskArtifacts(key: String, params: [String: JSONValue] = [:], options: CallOptions = CallOptions()) async throws -> JSONValue {
-        let (query, json) = splitParams(params, queryNames: [], jsonBody: true)
+        let (query, json) = splitParams(params, queryNames: [], jsonBody: false)
         let request = RequestOptions(query: query, json: json, headers: callHeaders(options, requireKey: false), idempotent: true, auth: true)
         return try await t.request("GET", "/tasks/\(seg(key))/artifacts", request)
     }
@@ -330,7 +330,7 @@ public struct TasksResource: Sendable {
     ///
     /// `GET /tasks/{key}/artifacts/{artifact_key}/content`
     public func getTaskArtifactContent(key: String, artifactKey: String, params: [String: JSONValue] = [:], options: CallOptions = CallOptions()) async throws -> Data {
-        let (query, json) = splitParams(params, queryNames: [], jsonBody: true)
+        let (query, json) = splitParams(params, queryNames: [], jsonBody: false)
         let request = RequestOptions(query: query, json: json, headers: callHeaders(options, requireKey: false), idempotent: true, auth: true)
         return try await t.requestBytes("GET", "/tasks/\(seg(key))/artifacts/\(seg(artifactKey))/content", request)
     }

@@ -24,7 +24,7 @@ class ModelsResource internal constructor(private val t: Transport) {
      * `GET /models`
      */
     suspend fun listModels(params: Map<String, Any?> = emptyMap(), options: CallOptions = CallOptions()): JsonElement {
-        val (query, json) = splitParams(params, setOf(), true)
+        val (query, json) = splitParams(params, setOf(), false)
         val request = RequestOptions(query = query, json = json, headers = callHeaders(options, false), idempotent = true, auth = true)
         return t.request("GET", "/models", request)
     }
@@ -35,7 +35,7 @@ class ModelsResource internal constructor(private val t: Transport) {
      * `GET /models/{model}`
      */
     suspend fun retrieveModel(model: Any, params: Map<String, Any?> = emptyMap(), options: CallOptions = CallOptions()): JsonElement {
-        val (query, json) = splitParams(params, setOf(), true)
+        val (query, json) = splitParams(params, setOf(), false)
         val request = RequestOptions(query = query, json = json, headers = callHeaders(options, false), idempotent = true, auth = true)
         return t.request("GET", "/models/${seg(model)}", request)
     }
@@ -123,7 +123,7 @@ class ResponsesResource internal constructor(private val t: Transport) {
      * `GET /responses/{response_id}`
      */
     suspend fun retrieveResponse(responseId: Any, params: Map<String, Any?> = emptyMap(), options: CallOptions = CallOptions()): JsonElement {
-        val (query, json) = splitParams(params, setOf(), true)
+        val (query, json) = splitParams(params, setOf(), false)
         val request = RequestOptions(query = query, json = json, headers = callHeaders(options, false), idempotent = true, auth = true)
         return t.request("GET", "/responses/${seg(responseId)}", request)
     }
@@ -265,7 +265,7 @@ class VideosResource internal constructor(private val t: Transport) {
      * `GET /videos/{task_id}`
      */
     suspend fun retrieveVideo(taskId: Any, params: Map<String, Any?> = emptyMap(), options: CallOptions = CallOptions()): JsonElement {
-        val (query, json) = splitParams(params, setOf(), true)
+        val (query, json) = splitParams(params, setOf(), false)
         val request = RequestOptions(query = query, json = json, headers = callHeaders(options, false), idempotent = true, auth = true)
         return t.request("GET", "/videos/${seg(taskId)}", request)
     }
@@ -276,7 +276,7 @@ class VideosResource internal constructor(private val t: Transport) {
      * `GET /videos/{task_id}/content`
      */
     suspend fun downloadVideoContent(taskId: Any, params: Map<String, Any?> = emptyMap(), options: CallOptions = CallOptions()): ByteArray {
-        val (query, json) = splitParams(params, setOf(), true)
+        val (query, json) = splitParams(params, setOf(), false)
         val request = RequestOptions(query = query, json = json, headers = callHeaders(options, false), idempotent = true, auth = true)
         return t.requestBytes("GET", "/videos/${seg(taskId)}/content", request)
     }
@@ -309,7 +309,7 @@ class VideosResource internal constructor(private val t: Transport) {
      * `GET /video/generations/{task_id}`
      */
     suspend fun getVideoGeneration(taskId: Any, params: Map<String, Any?> = emptyMap(), options: CallOptions = CallOptions()): JsonElement {
-        val (query, json) = splitParams(params, setOf(), true)
+        val (query, json) = splitParams(params, setOf(), false)
         val request = RequestOptions(query = query, json = json, headers = callHeaders(options, false), idempotent = true, auth = true)
         return t.request("GET", "/video/generations/${seg(taskId)}", request)
     }
@@ -334,7 +334,7 @@ class TasksResource internal constructor(private val t: Transport) {
      * `GET /tasks/{key}`
      */
     suspend fun getTask(key: Any, params: Map<String, Any?> = emptyMap(), options: CallOptions = CallOptions()): JsonElement {
-        val (query, json) = splitParams(params, setOf(), true)
+        val (query, json) = splitParams(params, setOf(), false)
         val request = RequestOptions(query = query, json = json, headers = callHeaders(options, false), idempotent = true, auth = true)
         return t.request("GET", "/tasks/${seg(key)}", request)
     }
@@ -345,7 +345,7 @@ class TasksResource internal constructor(private val t: Transport) {
      * `GET /tasks/{key}/artifacts`
      */
     suspend fun listTaskArtifacts(key: Any, params: Map<String, Any?> = emptyMap(), options: CallOptions = CallOptions()): JsonElement {
-        val (query, json) = splitParams(params, setOf(), true)
+        val (query, json) = splitParams(params, setOf(), false)
         val request = RequestOptions(query = query, json = json, headers = callHeaders(options, false), idempotent = true, auth = true)
         return t.request("GET", "/tasks/${seg(key)}/artifacts", request)
     }
@@ -356,7 +356,7 @@ class TasksResource internal constructor(private val t: Transport) {
      * `GET /tasks/{key}/artifacts/{artifact_key}/content`
      */
     suspend fun getTaskArtifactContent(key: Any, artifactKey: Any, params: Map<String, Any?> = emptyMap(), options: CallOptions = CallOptions()): ByteArray {
-        val (query, json) = splitParams(params, setOf(), true)
+        val (query, json) = splitParams(params, setOf(), false)
         val request = RequestOptions(query = query, json = json, headers = callHeaders(options, false), idempotent = true, auth = true)
         return t.requestBytes("GET", "/tasks/${seg(key)}/artifacts/${seg(artifactKey)}/content", request)
     }
