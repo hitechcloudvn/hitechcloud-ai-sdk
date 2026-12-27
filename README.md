@@ -1,0 +1,122 @@
+> **English** | [Tiếng Việt](README.vi.md)
+
+# HiTechCloud AI Hub — AI Gateway SDK
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-ai-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-ai-sdk/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+OpenAI-compatible model API of HiTechCloud AI Hub (chat, responses, embeddings, images, audio, moderation, rerank, video, Claude Messages and Gemini formats), billed from the customer's prepaid AI Hub balance via invoices on my.hitechcloud.vn. Currently in rollout.
+
+Official SDKs for **HiTechCloud AI Hub — AI Gateway** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 23 endpoints in 10 groups, all generated from one manifest so every language behaves the same.
+
+| | |
+|---|---|
+| API base URL | `https://ai-hub.hitechcloud.vn/gateway/v1` |
+| Authentication | `Authorization: Bearer sk-<token key> (tiền tố sk- tuỳ chọn, server cắt bỏ)` |
+| Portal (keys, settings) | <https://ai-hub.hitechcloud.vn> |
+| Documentation | <https://developers.hitechcloud.vn/ai-hub> |
+| Laravel package | [hitechcloudvn/hitechcloud-ai-laravel](https://github.com/hitechcloudvn/hitechcloud-ai-laravel) |
+
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_AI_URL` | Base URL (default `https://ai-hub.hitechcloud.vn/gateway/v1`) |
+| `HITECHCLOUD_AI_KEY` | API key (sk-<token key> (tiền tố sk- tuỳ chọn, server cắt bỏ)) |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> Khoá tạo trong HiTechCloud AI Hub (đăng nhập HiTechCloud ID) → AI Gateway → tab Khoá API; khoá đầy đủ chỉ hiện một lần; có thể giới hạn quota/mô hình/IP/hạn dùng. Sai khoá → 401 "Invalid token".
+
+## Install
+
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-ai-sdk/releases); registry publishing (npm, PyPI, Packagist, Maven Central, NuGet, RubyGems, crates.io) is prepared and switched on once the registry tokens are configured.
+
+| Language | Install |
+|---|---|
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-ai-sdk/releases/download/v0.1.0/hitechcloud-ai-0.1.0.tgz` |
+| Python 3.9+ | `pip install "hitechcloud-ai @ git+https://github.com/hitechcloudvn/hitechcloud-ai-sdk@v0.1.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-ai-sdk/go@v0.1.0` |
+| PHP 8.1+ | add `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-ai-sdk"}` to `repositories`, then `composer require hitechcloud/ai-sdk:^0.1` |
+| Java 17+ | download `hitechcloud-ai-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-ai:0.1.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.Ai.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.Ai` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-ai", git: "https://github.com/hitechcloudvn/hitechcloud-ai-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Rust (stable) | `hitechcloud-ai = { git = "https://github.com/hitechcloudvn/hitechcloud-ai-sdk", tag = "v0.1.0" }` |
+
+## Quick start
+
+**TypeScript**
+
+```ts
+import { Ai } from "hitechcloud-ai";
+
+const client = new Ai({ apiKey: process.env.HITECHCLOUD_AI_KEY });
+const result = await client.models.listModels();
+```
+
+**Python**
+
+```python
+from hitechcloud_ai import Ai
+
+client = Ai()  # reads HITECHCLOUD_AI_* from the environment
+result = client.models.list_models()
+```
+
+**Go**
+
+```go
+client, err := ai.NewClient(ai.Options{}) // reads HITECHCLOUD_AI_*
+result, err := client.Models.ListModels(ctx, nil)
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+
+## Endpoints
+
+| Group | Method | Path | Description |
+|---|---|---|---|
+| `models` | GET | `/models` | List models this API key may use. |
+| `models` | GET | `/models/{model}` | Retrieve one model. |
+| `chat` | POST | `/chat/completions` | OpenAI-compatible chat completion; stream=true returns SSE. **(real, billable or irreversible)** |
+| `chat` | POST | `/completions` | Legacy text completion (OpenAI format). **(real, billable or irreversible)** |
+| `chat` | POST | `/messages` | Anthropic Claude Messages API format (also accepts x-api-key + anthropic-version headers). **(real, billable or irreversible)** |
+| `responses` | POST | `/responses` | OpenAI Responses API (sync, stream or background). **(real, billable or irreversible)** |
+| `responses` | GET | `/responses/{response_id}` | Retrieve a (background) response. |
+| `responses` | POST | `/responses/compact` | Responses compaction. **(real, billable or irreversible)** |
+| `embeddings` | POST | `/embeddings` | Create embeddings. **(real, billable or irreversible)** |
+| `images` | POST | `/images/generations` | Generate images. **(real, billable or irreversible)** |
+| `audio` | POST | `/audio/speech` | Text to speech; returns audio bytes. **(real, billable or irreversible)** |
+| `moderations` | POST | `/moderations` | Moderation check. |
+| `rerank` | POST | `/rerank` | Rerank documents against a query (Jina/Cohere format). **(real, billable or irreversible)** |
+| `videos` | POST | `/videos` | Create a video generation task (OpenAI videos format). **(real, billable or irreversible)** |
+| `videos` | GET | `/videos/{task_id}` | Get a video task. |
+| `videos` | GET | `/videos/{task_id}/content` | Download generated video content. |
+| `videos` | POST | `/videos/{video_id}/remix` | Remix an existing video. **(real, billable or irreversible)** |
+| `videos` | POST | `/video/generations` | Unified video generation task (Kling/Jimeng/… format). **(real, billable or irreversible)** |
+| `videos` | GET | `/video/generations/{task_id}` | Get unified video task. |
+| `tasks` | POST | `/tasks/{key}` | Submit an async plugin task. **(real, billable or irreversible)** |
+| `tasks` | GET | `/tasks/{key}` | Get async task. |
+| `tasks` | GET | `/tasks/{key}/artifacts` | List task artifacts. |
+| `tasks` | GET | `/tasks/{key}/artifacts/{artifact_key}/content` | Download task artifact. |
+
+Call any other path with the generic `request` method of each client.
+
+## Errors
+
+HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error":{"code":"","message":"… (request id: …)","type":"new_api_error"}}`.
+## Limits
+
+Edge: 30 req/s per IP (burst 120) on /gateway/*; gateway applies per-user model request rate limit when enabled by operators. Read timeout up to 900 s for streaming.
+
+## Development
+
+The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`](sdk-manifest.json); fix the manifest or the generator rather than editing generated files. CI runs the linters and unit tests of every language plus CodeQL on each pull request.
+
+## Related
+
+[HiTechCloud User API SDK](https://github.com/hitechcloudvn/hitechcloud-sdk) · [CLI](https://github.com/hitechcloudvn/hitechcloud-cli) · [Developer docs](https://developers.hitechcloud.vn/sdk) · [Customer MCP](https://developers.hitechcloud.vn/mcp-khach-hang)
+
+## License
+
+[MIT](LICENSE)

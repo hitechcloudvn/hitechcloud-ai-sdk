@@ -1,0 +1,692 @@
+{
+  "key": "ai",
+  "title": "HiTechCloud AI Hub — AI Gateway",
+  "summary_en": "OpenAI-compatible model API of HiTechCloud AI Hub (chat, responses, embeddings, images, audio, moderation, rerank, video, Claude Messages and Gemini formats), billed from the customer's prepaid AI Hub balance via invoices on my.hitechcloud.vn. Currently in rollout.",
+  "summary_vi": "API mô hình tương thích OpenAI của HiTechCloud AI Hub (chat, responses, embeddings, ảnh, âm thanh, kiểm duyệt, rerank, video, định dạng Claude Messages và Gemini), trừ vào số dư AI Hub nạp qua hoá đơn trên my.hitechcloud.vn. Đang triển khai.",
+  "products": [],
+  "portal": "https://ai-hub.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/ai-hub",
+  "base_url": "https://ai-hub.hitechcloud.vn/gateway/v1",
+  "env_prefix": "HITECHCLOUD_AI",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "sk-<token key> (tiền tố sk- tuỳ chọn, server cắt bỏ)",
+    "alt_headers": [
+      "x-api-key (khi kèm anthropic-version, định dạng Claude)",
+      "x-goog-api-key hoặc ?key= (định dạng Gemini)",
+      "Sec-WebSocket-Protocol (realtime WS)"
+    ]
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\":{\"code\":\"\",\"message\":\"… (request id: …)\",\"type\":\"new_api_error\"}}",
+  "endpoints": [
+    {
+      "id": "listModels",
+      "group": "models",
+      "method": "GET",
+      "path": "/models",
+      "summary_en": "List models this API key may use.",
+      "summary_vi": "Liệt kê mô hình khoá được dùng.",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "retrieveModel",
+      "group": "models",
+      "method": "GET",
+      "path": "/models/{model}",
+      "summary_en": "Retrieve one model.",
+      "summary_vi": "Chi tiết một mô hình.",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "createChatCompletion",
+      "group": "chat",
+      "method": "POST",
+      "path": "/chat/completions",
+      "summary_en": "OpenAI-compatible chat completion; stream=true returns SSE.",
+      "summary_vi": "Hội thoại tương thích OpenAI; stream=true trả SSE.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "Model id from GET /models"
+        },
+        {
+          "name": "messages",
+          "type": "array",
+          "required": true,
+          "description": "Chat messages [{role, content}]"
+        },
+        {
+          "name": "stream",
+          "type": "boolean",
+          "required": false,
+          "description": "Stream as SSE"
+        },
+        {
+          "name": "max_tokens",
+          "type": "integer",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "temperature",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "tools",
+          "type": "array",
+          "required": false,
+          "description": "Function tools"
+        },
+        {
+          "name": "response_format",
+          "type": "object",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true,
+      "streaming": {
+        "param": "stream",
+        "format": "text/event-stream (SSE, data: {...} lines, ends with data: [DONE])"
+      }
+    },
+    {
+      "id": "createCompletion",
+      "group": "chat",
+      "method": "POST",
+      "path": "/completions",
+      "summary_en": "Legacy text completion (OpenAI format).",
+      "summary_vi": "Completion dạng văn bản cũ (OpenAI).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "Model id from GET /models"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "stream",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true,
+      "streaming": {
+        "param": "stream",
+        "format": "text/event-stream (SSE, data: {...} lines, ends with data: [DONE])"
+      }
+    },
+    {
+      "id": "createMessage",
+      "group": "chat",
+      "method": "POST",
+      "path": "/messages",
+      "summary_en": "Anthropic Claude Messages API format (also accepts x-api-key + anthropic-version headers).",
+      "summary_vi": "Định dạng Claude Messages (nhận cả header x-api-key + anthropic-version).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "Model id from GET /models"
+        },
+        {
+          "name": "messages",
+          "type": "array",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "max_tokens",
+          "type": "integer",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "system",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "stream",
+          "type": "boolean",
+          "required": false,
+          "description": "SSE (Anthropic event format)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true,
+      "streaming": {
+        "param": "stream",
+        "format": "text/event-stream (SSE, data: {...} lines, ends with data: [DONE])"
+      }
+    },
+    {
+      "id": "createResponse",
+      "group": "responses",
+      "method": "POST",
+      "path": "/responses",
+      "summary_en": "OpenAI Responses API (sync, stream or background).",
+      "summary_vi": "OpenAI Responses API (đồng bộ, stream hoặc nền).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "Model id from GET /models"
+        },
+        {
+          "name": "input",
+          "type": "string|array",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "stream",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "background",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true,
+      "streaming": {
+        "param": "stream",
+        "format": "text/event-stream (SSE, data: {...} lines, ends with data: [DONE])"
+      }
+    },
+    {
+      "id": "retrieveResponse",
+      "group": "responses",
+      "method": "GET",
+      "path": "/responses/{response_id}",
+      "summary_en": "Retrieve a (background) response.",
+      "summary_vi": "Lấy kết quả response (chạy nền).",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "compactResponse",
+      "group": "responses",
+      "method": "POST",
+      "path": "/responses/compact",
+      "summary_en": "Responses compaction.",
+      "summary_vi": "Nén hội thoại Responses.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "Model id from GET /models"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true
+    },
+    {
+      "id": "createEmbedding",
+      "group": "embeddings",
+      "method": "POST",
+      "path": "/embeddings",
+      "summary_en": "Create embeddings.",
+      "summary_vi": "Tạo embeddings.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "Model id from GET /models"
+        },
+        {
+          "name": "input",
+          "type": "string|array",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "dimensions",
+          "type": "integer",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "encoding_format",
+          "type": "string",
+          "required": false,
+          "description": "float|base64"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true
+    },
+    {
+      "id": "createImage",
+      "group": "images",
+      "method": "POST",
+      "path": "/images/generations",
+      "summary_en": "Generate images.",
+      "summary_vi": "Sinh ảnh.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "Model id from GET /models"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "n",
+          "type": "integer",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "response_format",
+          "type": "string",
+          "required": false,
+          "description": "url|b64_json"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true
+    },
+    {
+      "id": "createSpeech",
+      "group": "audio",
+      "method": "POST",
+      "path": "/audio/speech",
+      "summary_en": "Text to speech; returns audio bytes.",
+      "summary_vi": "Chuyển văn bản thành giọng nói; trả byte âm thanh.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "Model id from GET /models"
+        },
+        {
+          "name": "input",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "voice",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "response_format",
+          "type": "string",
+          "required": false,
+          "description": "mp3|wav|opus…"
+        }
+      ],
+      "response": "bytes",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true
+    },
+    {
+      "id": "createModeration",
+      "group": "moderations",
+      "method": "POST",
+      "path": "/moderations",
+      "summary_en": "Moderation check.",
+      "summary_vi": "Kiểm duyệt nội dung.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "input",
+          "type": "string|array",
+          "required": true,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "rerank",
+      "group": "rerank",
+      "method": "POST",
+      "path": "/rerank",
+      "summary_en": "Rerank documents against a query (Jina/Cohere format).",
+      "summary_vi": "Xếp hạng lại tài liệu theo truy vấn.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "Model id from GET /models"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "documents",
+          "type": "array",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "top_n",
+          "type": "integer",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true
+    },
+    {
+      "id": "createVideo",
+      "group": "videos",
+      "method": "POST",
+      "path": "/videos",
+      "summary_en": "Create a video generation task (OpenAI videos format).",
+      "summary_vi": "Tạo tác vụ sinh video (định dạng OpenAI videos).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "Model id from GET /models"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true,
+      "content_types": [
+        "application/json",
+        "multipart/form-data"
+      ]
+    },
+    {
+      "id": "retrieveVideo",
+      "group": "videos",
+      "method": "GET",
+      "path": "/videos/{task_id}",
+      "summary_en": "Get a video task.",
+      "summary_vi": "Trạng thái tác vụ video.",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "downloadVideoContent",
+      "group": "videos",
+      "method": "GET",
+      "path": "/videos/{task_id}/content",
+      "summary_en": "Download generated video content.",
+      "summary_vi": "Tải nội dung video đã sinh.",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "bytes",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "remixVideo",
+      "group": "videos",
+      "method": "POST",
+      "path": "/videos/{video_id}/remix",
+      "summary_en": "Remix an existing video.",
+      "summary_vi": "Remix video có sẵn.",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true
+    },
+    {
+      "id": "createVideoGeneration",
+      "group": "videos",
+      "method": "POST",
+      "path": "/video/generations",
+      "summary_en": "Unified video generation task (Kling/Jimeng/… format).",
+      "summary_vi": "Tác vụ sinh video hợp nhất.",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true
+    },
+    {
+      "id": "getVideoGeneration",
+      "group": "videos",
+      "method": "GET",
+      "path": "/video/generations/{task_id}",
+      "summary_en": "Get unified video task.",
+      "summary_vi": "Trạng thái tác vụ video hợp nhất.",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "submitTask",
+      "group": "tasks",
+      "method": "POST",
+      "path": "/tasks/{key}",
+      "summary_en": "Submit an async plugin task.",
+      "summary_vi": "Gửi tác vụ bất đồng bộ (plugin).",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true
+    },
+    {
+      "id": "getTask",
+      "group": "tasks",
+      "method": "GET",
+      "path": "/tasks/{key}",
+      "summary_en": "Get async task.",
+      "summary_vi": "Trạng thái tác vụ.",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "listTaskArtifacts",
+      "group": "tasks",
+      "method": "GET",
+      "path": "/tasks/{key}/artifacts",
+      "summary_en": "List task artifacts.",
+      "summary_vi": "Danh sách kết quả của tác vụ.",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getTaskArtifactContent",
+      "group": "tasks",
+      "method": "GET",
+      "path": "/tasks/{key}/artifacts/{artifact_key}/content",
+      "summary_en": "Download task artifact.",
+      "summary_vi": "Tải kết quả tác vụ.",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "bytes",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    }
+  ],
+  "extra_bases": {
+    "gemini": {
+      "base_url": "https://ai-hub.hitechcloud.vn/gateway/v1beta",
+      "endpoints": [
+        "GET /models (router/relay-router.go:50)",
+        "POST /models/{model}:generateContent | :streamGenerateContent | :embedContent … (router/relay-router.go:218)",
+        "GET /openai/models (router/relay-router.go:59)"
+      ],
+      "auth": "x-goog-api-key: <key> hoặc ?key=<key> hoặc Bearer"
+    },
+    "realtime": {
+      "url": "wss://ai-hub.hitechcloud.vn/gateway/v1/realtime?model=<model>",
+      "note": "OpenAI Realtime WebSocket"
+    },
+    "responses_ws": {
+      "url": "wss://ai-hub.hitechcloud.vn/gateway/v1/responses"
+    },
+    "model_mcp": {
+      "url": "https://ai-hub.hitechcloud.vn/gateway/mcp",
+      "auth": "Bearer sk-…",
+      "transport": "MCP Streamable HTTP (protocol 2025-06-18)",
+      "tools": [
+        "list_models",
+        "chat",
+        "embed",
+        "rerank",
+        "generate_image",
+        "text_to_speech",
+        "moderate",
+        "get_balance"
+      ]
+    },
+    "midjourney_suno": {
+      "base_url": "https://ai-hub.hitechcloud.vn/gateway",
+      "note": "/mj/submit/*, /mj/task/{id}/fetch … (router/relay-router.go:224-244) — kiểu Midjourney-proxy, chỉ hoạt động khi có kênh tương ứng; không đưa vào SDK."
+    }
+  },
+  "webhook": null,
+  "rate_limits_en": "Edge: 30 req/s per IP (burst 120) on /gateway/*; gateway applies per-user model request rate limit when enabled by operators. Read timeout up to 900 s for streaming.",
+  "rate_limits_vi": "Edge: 30 lượt/giây/IP (burst 120) trên /gateway/*; gateway áp giới hạn lượt gọi mô hình theo người dùng nếu vận hành bật. Stream được giữ tới 900 giây.",
+  "sandbox": false,
+  "sdk_omitted": [
+    "editImage",
+    "createTranscription",
+    "createTranslation"
+  ]
+}
