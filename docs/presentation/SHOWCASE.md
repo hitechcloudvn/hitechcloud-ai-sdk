@@ -15,7 +15,6 @@ Download: [PowerPoint](hitechcloud-ai-sdk-en.pptx) · [PDF](hitechcloud-ai-sdk-e
 | Each model type means another HTTP client and another key | One client covers chat, images, speech, video and rerank with one key |
 | A retried POST may run a paid generation twice | Paid calls are not repeated after a 5xx or network error |
 | Each language in the company needs its own client code | One manifest generates 11 clients with the same groups and behaviour |
-| Timeouts and rate limits are handled differently in every script | 30 s timeout, up to 3 retries and typed errors in every language |
 
 ## What you can call
 

@@ -15,7 +15,6 @@ Tải về: [PowerPoint](hitechcloud-ai-sdk-vi.pptx) · [PDF](hitechcloud-ai-sdk
 | Mỗi loại mô hình lại thêm một HTTP client và một khoá | Một client gọi được chat, ảnh, giọng nói, video và rerank bằng một khoá |
 | Thử lại một lệnh POST có thể chạy sinh nội dung hai lần và tốn tiền hai lần | Lệnh tính phí không tự chạy lại sau lỗi 5xx hoặc lỗi mạng |
 | Mỗi ngôn ngữ trong công ty lại phải viết một client riêng | Một manifest sinh ra 11 client cùng nhóm hàm, cùng cách hoạt động |
-| Mỗi script xử lý hết giờ và giới hạn tần suất một kiểu | Hết giờ sau 30 giây, thử lại tối đa 3 lần, lỗi có kiểu ở mọi ngôn ngữ |
 
 ## Gọi được những gì
 
