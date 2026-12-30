@@ -1,32 +1,31 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud AI Gateway SDK: Chat, embeddings, images, audio and video models of HiTechCloud AI Hub from 11 languages"></p>
 
-# HiTechCloud AI Hub — AI Gateway SDK
+# HiTechCloud AI Gateway SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Client libraries for the AI Gateway of HiTechCloud AI Hub, an OpenAI-compatible API that also accepts the Claude Messages and Gemini formats. For developers who want one key and one prepaid balance for several kinds of models. You need an AI Hub API key; the gateway is still being rolled out.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-ai-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-ai-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What you can call: Chat and responses; Images and speech; Video jobs; Embeddings and rerank; One API in 11 languages; Careful retries"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Create a key → Pick a model → Send the request → Balance is charged"></p>
+
+## At a glance
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-ai-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-ai-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-OpenAI-compatible model API of HiTechCloud AI Hub (chat, responses, embeddings, images, audio, moderation, rerank, video, Claude Messages and Gemini formats), billed from the customer's prepaid AI Hub balance via invoices on my.hitechcloud.vn. Currently in rollout.
-
-Official SDKs for **HiTechCloud AI Hub — AI Gateway** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 23 endpoints in 10 groups, all generated from one manifest so every language behaves the same.
-
-| | |
-|---|---|
+| Item | Value |
+| --- | --- |
 | API base URL | `https://ai-hub.hitechcloud.vn/gateway/v1` |
-| Authentication | `Authorization: Bearer sk-<token key> (tiền tố sk- tuỳ chọn, server cắt bỏ)` |
+| Authentication | Bearer token: `sk-…`, the `sk-` prefix is optional |
 | Portal (keys, settings) | <https://ai-hub.hitechcloud.vn> |
 | Documentation | <https://developers.hitechcloud.vn/ai-hub> |
 | Laravel package | [hitechcloudvn/hitechcloud-ai-laravel](https://github.com/hitechcloudvn/hitechcloud-ai-laravel) |
-
-## Configuration
-
-| Environment variable | Meaning |
-|---|---|
-| `HITECHCLOUD_AI_URL` | Base URL (default `https://ai-hub.hitechcloud.vn/gateway/v1`) |
-| `HITECHCLOUD_AI_KEY` | API key (sk-<token key> (tiền tố sk- tuỳ chọn, server cắt bỏ)) |
-
-Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
-
-> Khoá tạo trong HiTechCloud AI Hub (đăng nhập HiTechCloud ID) → AI Gateway → tab Khoá API; khoá đầy đủ chỉ hiện một lần; có thể giới hạn quota/mô hình/IP/hạn dùng. Sai khoá → 401 "Invalid token".
 
 ## Install
 
@@ -96,6 +95,17 @@ final result = await client.models.listModels();
 
 Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_AI_URL` | Base URL (default `https://ai-hub.hitechcloud.vn/gateway/v1`) |
+| `HITECHCLOUD_AI_KEY` | API key: `sk-…`, the `sk-` prefix is optional |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> Create the key in HiTechCloud AI Hub (sign in with HiTechCloud ID), under AI Gateway, API keys tab. The full key is shown once. A key can be limited by quota, model, IP address and expiry date. A wrong key returns `401` with the message `Invalid token`.
+
 ## Endpoints
 
 | Group | Method | Path | Description |
@@ -128,10 +138,11 @@ Call any other path with the generic `request` method of each client.
 
 ## Errors
 
-HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error":{"code":"","message":"… (request id: …)","type":"new_api_error"}}`.
+HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error":{"code":"","message":"…"}}`.
+
 ## Limits
 
-Edge: 30 req/s per IP (burst 120) on /gateway/*; gateway applies per-user model request rate limit when enabled by operators. Read timeout up to 900 s for streaming.
+30 requests per second per IP at the edge (burst 120). An extra limit per user can apply when it is switched on. Streaming answers may take up to 900 s.
 
 ## Development
 
@@ -144,3 +155,7 @@ The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`]
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

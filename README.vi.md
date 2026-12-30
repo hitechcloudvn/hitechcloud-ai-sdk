@@ -1,30 +1,31 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="SDK HiTechCloud AI Gateway: Gọi mô hình chat, embedding, ảnh, âm thanh và video của HiTechCloud AI Hub từ 11 ngôn ngữ"></p>
 
-# SDK HiTechCloud AI Hub — AI Gateway
+# SDK HiTechCloud AI Gateway
+
+[English](README.md) · **Tiếng Việt**
+
+Bộ thư viện gọi AI Gateway của HiTechCloud AI Hub, API tương thích OpenAI và nhận cả định dạng Claude Messages, Gemini. Dành cho lập trình viên muốn dùng một khoá, một số dư trả trước cho nhiều loại mô hình. Bạn cần khoá API của AI Hub; gateway hiện vẫn đang triển khai.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-ai-sdk-vi.pptx), [PDF](docs/presentation/hitechcloud-ai-sdk-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Gọi được những gì: Chat và Responses; Ảnh và giọng nói; Tác vụ video; Embedding và rerank; Một API, 11 ngôn ngữ; Thử lại có kiểm soát"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Tạo khoá → Chọn mô hình → Gửi yêu cầu → Trừ số dư"></p>
+
+## Thông tin nhanh
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-ai-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-ai-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-API mô hình tương thích OpenAI của HiTechCloud AI Hub (chat, responses, embeddings, ảnh, âm thanh, kiểm duyệt, rerank, video, định dạng Claude Messages và Gemini), trừ vào số dư AI Hub nạp qua hoá đơn trên my.hitechcloud.vn. Đang triển khai.
-
-Bộ SDK chính thức cho **HiTechCloud AI Hub — AI Gateway** bằng 11 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. Gồm 23 endpoint trong 10 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
-
-| | |
-|---|---|
+| Mục | Giá trị |
+| --- | --- |
 | URL gốc của API | `https://ai-hub.hitechcloud.vn/gateway/v1` |
-| Xác thực | `Authorization: Bearer sk-<token key> (tiền tố sk- tuỳ chọn, server cắt bỏ)` |
+| Xác thực | Bearer token: `sk-…`, tiền tố `sk-` là tuỳ chọn |
 | Cổng quản lý (tạo khoá, cấu hình) | <https://ai-hub.hitechcloud.vn> |
 | Tài liệu | <https://developers.hitechcloud.vn/ai-hub> |
 | Package Laravel | [hitechcloudvn/hitechcloud-ai-laravel](https://github.com/hitechcloudvn/hitechcloud-ai-laravel) |
-
-## Cấu hình
-
-| Biến môi trường | Ý nghĩa |
-|---|---|
-| `HITECHCLOUD_AI_URL` | URL gốc (mặc định `https://ai-hub.hitechcloud.vn/gateway/v1`) |
-| `HITECHCLOUD_AI_KEY` | Khoá API (sk-<token key> (tiền tố sk- tuỳ chọn, server cắt bỏ)) |
-
-Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
 
 ## Cài đặt
 
@@ -44,7 +45,66 @@ Gói được build và đính kèm trong từng [GitHub release](https://github
 | Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-ai-sdk.git", from: "0.2.0")`, product `HiTechCloudAi` |
 | Dart 3.3+ / Flutter | `hitechcloud_ai: {git: {url: https://github.com/hitechcloudvn/hitechcloud-ai-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_ai` khi đã lên pub.dev) |
 
-Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
+## Bắt đầu nhanh
+
+**TypeScript**
+
+```ts
+import { Ai } from "hitechcloud-ai";
+
+const client = new Ai({ apiKey: process.env.HITECHCLOUD_AI_KEY });
+const result = await client.models.listModels();
+```
+
+**Python**
+
+```python
+from hitechcloud_ai import Ai
+
+client = Ai()  # đọc HITECHCLOUD_AI_* từ biến môi trường
+result = client.models.list_models()
+```
+
+**Go**
+
+```go
+client, err := ai.NewClient(ai.Options{}) // đọc HITECHCLOUD_AI_*
+result, err := client.Models.ListModels(ctx, nil)
+```
+
+**Kotlin**
+
+```kotlin
+val client = Ai() // đọc HITECHCLOUD_AI_*
+val result = client.models.listModels() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try Ai() // đọc HITECHCLOUD_AI_*
+let result = try await client.models.listModels()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Ai(); // đọc HITECHCLOUD_AI_*
+final result = await client.models.listModels();
+```
+
+Mỗi thư mục ngôn ngữ ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) có README riêng, một ví dụ và bộ kiểm thử.
+
+## Cấu hình
+
+| Biến môi trường | Ý nghĩa |
+|---|---|
+| `HITECHCLOUD_AI_URL` | URL gốc (mặc định `https://ai-hub.hitechcloud.vn/gateway/v1`) |
+| `HITECHCLOUD_AI_KEY` | Khoá API: `sk-…`, tiền tố `sk-` là tuỳ chọn |
+
+Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
+
+> Tạo khoá trong HiTechCloud AI Hub (đăng nhập HiTechCloud ID), mục AI Gateway, tab Khoá API. Khoá đầy đủ chỉ hiện một lần. Có thể giới hạn quota, mô hình, IP và hạn dùng. Sai khoá trả `401` kèm thông báo `Invalid token`.
 
 ## Danh sách endpoint
 
@@ -78,11 +138,11 @@ Gọi các đường dẫn khác bằng phương thức `request` chung của cl
 
 ## Lỗi
 
-Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng.
+Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng. Dịch vụ trả lỗi ở dạng `{"error":{"code":"","message":"…"}}`.
 
 ## Giới hạn
 
-Edge: 30 lượt/giây/IP (burst 120) trên /gateway/*; gateway áp giới hạn lượt gọi mô hình theo người dùng nếu vận hành bật. Stream được giữ tới 900 giây.
+30 yêu cầu mỗi giây mỗi IP ở lớp biên (burst 120). Có thể có thêm giới hạn theo người dùng khi được bật. Phản hồi dạng stream được giữ tới 900 giây.
 
 ## Phát triển
 
@@ -95,3 +155,7 @@ SDK được sinh bởi `hitechcloud-sdk-generator` từ [`sdk-manifest.json`](s
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
